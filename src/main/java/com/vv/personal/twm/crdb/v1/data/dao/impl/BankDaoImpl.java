@@ -141,6 +141,8 @@ public class BankDaoImpl implements BankDao {
         .setContactNumber(bank.getContactNumber())
         .setCountryCode(bank.getCountryCode())
         .setIsActive(bank.getIsActive())
+        .setMinBalance(bank.getMinBalance())
+        .setMaxBalance(bank.getMaxBalance())
         .build();
   }
 
@@ -154,6 +156,8 @@ public class BankDaoImpl implements BankDao {
         .isActive(bank.getIsActive())
         .countryCode(bank.getCountryCode())
         .createdTimestamp(instant)
+        .minBalance(bank.getMinBalance())
+        .maxBalance(bank.getMaxBalance())
         .build();
   }
 }

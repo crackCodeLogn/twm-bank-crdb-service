@@ -1,6 +1,7 @@
 package com.vv.personal.twm.crdb.v1.data.dao.impl;
 
 import static com.vv.personal.twm.artifactory.generated.bank.BankProto.CurrencyCode.*;
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.*;
 
 import com.google.common.collect.Lists;
@@ -16,12 +17,14 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
 
 /**
  * @author Vivek
  * @since 2024-12-24
  */
 @SpringBootTest
+@ActiveProfiles("test")
 class BankServiceAccountDaoImplIntegrationTest {
 
   @Autowired private BankAccountRepository bankAccountRepository;
@@ -57,6 +60,8 @@ class BankServiceAccountDaoImplIntegrationTest {
             .setCcy(CAD)
             .setExternalId(
                 BankHelperUtil.generateSha512Hash(bankAccountId1)) // sin but it is what it is
+            .setMinBalance(0.0)
+            .setMaxBalance(10000.0)
             .build();
     // clear existing bank accounts for bank ifsc TESTB-001.
     bankAccountDao
@@ -94,6 +99,8 @@ class BankServiceAccountDaoImplIntegrationTest {
     System.out.println(bankAccountFromDb);
     Instant createdAt = BankHelperUtil.fromTimestamp(bankAccountFromDb.getCreatedAt());
     assertTrue(preLocalTime.isBefore(createdAt));
+    assertThat(optionalBankAccount1.get().getMinBalance()).isEqualTo(0.0);
+    assertThat(optionalBankAccount1.get().getMaxBalance()).isEqualTo(10000.0);
 
     String bankAccountId2 = UUID.randomUUID().toString();
     BankProto.BankAccount bankAccount2 =

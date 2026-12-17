@@ -6,12 +6,18 @@ CREATE TABLE IF NOT EXISTS bank (
     IS_ACTIVE       BOOL,
 
     CRE_TS          TIMESTAMPTZ NOT NULL,
+    COUNTRY_CODE    VARCHAR(10) NOT NULL DEFAULT 'IN',
+    MIN_BAL         NUMERIC NOT NULL DEFAULT 0.0,
+    MAX_BAL         NUMERIC NOT NULL DEFAULT 0.0,
 
     PRIMARY KEY (IFSC)
 );
 
-alter table bank
-    add column COUNTRY_CODE VARCHAR(10) NOT NULL DEFAULT 'IN';
 
 alter table bank
     add constraint bank_pkey PRIMARY KEY (ifsc);
+
+-- alter table bank add column COUNTRY_CODE VARCHAR(10) NOT NULL DEFAULT 'IN';
+
+-- ALTER table bank ADD COLUMN MIN_BAL NUMERIC NOT NULL DEFAULT 0.0;
+-- ALTER table bank ADD COLUMN MAX_BAL NUMERIC NOT NULL DEFAULT 0.0;

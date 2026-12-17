@@ -75,6 +75,12 @@ public class BankAccountEntity {
   @Column(name = "last_upd_ts")
   private Instant lastUpdatedTimestamp;
 
+  @Column(name = "min_bal")
+  private Double minBalance;
+
+  @Column(name = "max_bal")
+  private Double maxBalance;
+
   @Override
   public String toString() {
     return new ToStringBuilder(this, ToStringStyle.JSON_STYLE)
@@ -95,6 +101,8 @@ public class BankAccountEntity {
         .append("currencyCode", currencyCode)
         .append("createdTimestamp", createdTimestamp)
         .append("lastUpdatedTimestamp", lastUpdatedTimestamp)
+        .append("minBalance", minBalance)
+        .append("maxBalance", maxBalance)
         .toString();
   }
 }

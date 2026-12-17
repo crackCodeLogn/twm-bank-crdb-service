@@ -205,6 +205,8 @@ public class BankAccountDaoImpl implements BankAccountDao {
         .currencyCode(bankAccount.getCcy().name())
         .createdTimestamp(currentTime)
         .lastUpdatedTimestamp(currentTime)
+        .minBalance(bankAccount.getMinBalance())
+        .maxBalance(bankAccount.getMaxBalance())
         .build();
   }
 
@@ -226,6 +228,8 @@ public class BankAccountDaoImpl implements BankAccountDao {
         .setCcy(BankProto.CurrencyCode.valueOf(bankAccountEntity.getCurrencyCode()))
         .setCreatedAt(fromInstant(bankAccountEntity.getCreatedTimestamp()))
         .setLastUpdatedAt(fromInstant(bankAccountEntity.getLastUpdatedTimestamp()))
+        .setMinBalance(bankAccountEntity.getMinBalance())
+        .setMaxBalance(bankAccountEntity.getMaxBalance())
         .build();
   }
 }

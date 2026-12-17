@@ -15,6 +15,8 @@ CREATE TABLE IF NOT EXISTS bank_account
     NOTE               VARCHAR(5000)         DEFAULT '',
     CCY                VARCHAR(10)           DEFAULT 'CAD',
     EXTERNAL_ID        VARCHAR(512)          DEFAULT '',
+    MIN_BAL            NUMERIC      NOT NULL DEFAULT 0.0,
+    MAX_BAL            NUMERIC      NOT NULL DEFAULT 0.0,
 
     CRE_TS             TIMESTAMPTZ  NOT NULL,
     LAST_UPD_TS        TIMESTAMPTZ  NOT NULL,
@@ -36,3 +38,6 @@ CREATE TABLE IF NOT EXISTS bank_account
 --     rename column external_id VARCHAR(512) DEFAULT '';
 
 -- alter table bank_account alter column META_DATA set default '';
+
+-- ALTER table bank_account ADD COLUMN MIN_BAL NUMERIC NOT NULL DEFAULT 0.0;
+-- ALTER table bank_account ADD COLUMN MAX_BAL NUMERIC NOT NULL DEFAULT 0.0;

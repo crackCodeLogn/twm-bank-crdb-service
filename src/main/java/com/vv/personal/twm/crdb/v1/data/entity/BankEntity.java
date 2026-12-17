@@ -49,6 +49,12 @@ public class BankEntity {
   @Column(name = "cre_ts")
   private Instant createdTimestamp;
 
+  @Column(name = "min_bal")
+  private Double minBalance;
+
+  @Column(name = "max_bal")
+  private Double maxBalance;
+
   @Override
   public String toString() {
     return new ToStringBuilder(this, ToStringStyle.JSON_STYLE)
@@ -60,6 +66,8 @@ public class BankEntity {
         .append("bankType", bankType)
         .append("isActive", isActive)
         .append("createdTimestamp", createdTimestamp)
+        .append("minBalance", minBalance)
+        .append("maxBalance", maxBalance)
         .toString();
   }
 }

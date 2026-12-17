@@ -1,0 +1,7 @@
+spring:
+  application:
+    name: twm-bank-crdb-service-test
+  datasource:
+    url: jdbc:postgresql://${CRDB_DB_HOST_TEST}:${CRDB_DB_PORT_TEST}/${CRDB_DB_TEST}
+    username: ${CRDB_USERNAME_TEST:app_twm_test}
+    password: ${CRDB_TWM_CRED_TEST}

@@ -1,5 +1,6 @@
 package com.vv.personal.twm.crdb.v1.data.dao.impl;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.*;
 
 import com.vv.personal.twm.artifactory.generated.bank.BankProto;
@@ -11,12 +12,14 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
 
 /**
  * @author Vivek
  * @since 2025-02-17
  */
 @SpringBootTest
+@ActiveProfiles("test")
 class BankDaoImplIntegrationTest {
   @Autowired private BankRepository bankRepository;
 
@@ -34,7 +37,7 @@ class BankDaoImplIntegrationTest {
     assertFalse(bankDao.getExternalId("TESTB-010").isPresent());
 
     BankProto.Bank testBank =
-        getTestBank("TESTB-010", "Test bank", "CA", BankProto.BankType.PRIVATE);
+        getTestBank("TESTB-010", "Test bank", "CA", BankProto.BankType.PRIVATE, 0, 1000.0);
     String externalId = testBank.getExternalId();
 
     assertTrue(bankDao.addBank(testBank));
@@ -52,6 +55,8 @@ class BankDaoImplIntegrationTest {
     assertTrue(result.isPresent());
     assertEquals(externalId, result.get().getExternalId());
     assertEquals("Test bank", result.get().getName());
+    assertThat(result.get().getMinBalance()).isEqualTo(0.0);
+    assertThat(result.get().getMaxBalance()).isEqualTo(1000.0);
 
     assertTrue(bankDao.deleteBank("TESTB-010"));
   }
@@ -89,21 +94,29 @@ class BankDaoImplIntegrationTest {
 
   private BankProto.BankList getTestBanks() {
     return BankProto.BankList.newBuilder()
-        .addBanks(getTestBank("TESTB-010", "Test bank", "CA", BankProto.BankType.GOVT))
-        .addBanks(getTestBank("TESTB-011", "Test bank 011", "CA", BankProto.BankType.PRIVATE))
-        .addBanks(getTestBank("TESTB-012", "BANK 012", "CA", BankProto.BankType.GOVT))
-        .addBanks(getTestBank("TESTB-023", "Setup", "JP", BankProto.BankType.PRIVATE))
+        .addBanks(getTestBank("TESTB-010", "Test bank", "CA", BankProto.BankType.GOVT, 0, 0))
+        .addBanks(getTestBank("TESTB-011", "Test bank 011", "CA", BankProto.BankType.PRIVATE, 0, 0))
+        .addBanks(getTestBank("TESTB-012", "BANK 012", "CA", BankProto.BankType.GOVT, 0, 0))
+        .addBanks(
+            getTestBank("TESTB-023", "Setup", "JP", BankProto.BankType.PRIVATE, 4000, 1000000))
         .build();
   }
 
   private BankProto.Bank getTestBank(
-      String ifsc, String name, String countryCode, BankProto.BankType type) {
+      String ifsc,
+      String name,
+      String countryCode,
+      BankProto.BankType type,
+      double minBal,
+      double maxBal) {
     return BankProto.Bank.newBuilder()
         .setIFSC(ifsc)
         .setName(name)
         .setCountryCode(countryCode)
         .setBankType(type)
         .setExternalId(BankHelperUtil.generateSha512Hash(ifsc))
+        .setMinBalance(minBal)
+        .setMaxBalance(maxBal)
         .build();
   }
 }
