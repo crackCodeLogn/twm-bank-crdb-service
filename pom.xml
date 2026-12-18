@@ -6,7 +6,7 @@
 
     <groupId>com.vv.personal</groupId>
     <artifactId>twm-bank-crdb-service</artifactId>
-    <version>2.3.1</version>
+    <version>2.3.2</version>
     <description>Bank service to handle all CRDB related actions</description>
     <packaging>jar</packaging>
 
@@ -28,7 +28,7 @@
         <assertj.version>4.0.0-M1</assertj.version>
 
         <ping-client.version>1.0.4</ping-client.version>
-        <artifactory.version>1.2.2</artifactory.version>
+        <artifactory.version>1.2.3</artifactory.version>
     </properties>
 
     <parent>

@@ -58,29 +58,36 @@ public class BankController {
   @GetMapping("/banks")
   public BankProto.BankList getBanks(
       @RequestParam("field")
-          String field, // NAME, TYPE, IFSC, CCY (COUNTRY CODE), EMPTY - return all if EMPTY
+          String field, // NAME, TYPE, IFSC, CCD (COUNTRY CODE), EMPTY - return all if EMPTY
       @RequestParam(value = "value", required = false) String value) {
     log.info("Received '{}' to list Banks for field '{}'", value, field);
     BankProto.BankList banks = BankProto.BankList.newBuilder().build();
     Optional<BankProto.BankList> result;
+
+    if ("TYPE".equals(field)) {
+      log.info("Encountered bank type filter");
+      result = bankService.getAllByType(value);
+      if (result.isPresent()) banks = result.get();
+      return banks;
+    }
+
     try {
-      switch (field) {
-        case "NAME":
+      BankProto.FilterBy filterBy = BankProto.FilterBy.valueOf(field);
+      switch (filterBy) {
+        case NAME:
           result = bankService.getAllByName(value);
           if (result.isPresent()) banks = result.get();
           break;
-        case "TYPE":
-          result = bankService.getAllByType(value);
-          if (result.isPresent()) banks = result.get();
-          break;
-        case "IFSC":
+        case IFSC:
           result = bankService.getAllByIfsc(value);
           if (result.isPresent()) banks = result.get();
           break;
-        case "CCY":
+        case CCD:
           result = bankService.getAllByCountryCode(value);
           if (result.isPresent()) banks = result.get();
           break;
+        case CCY:
+          throw new IllegalArgumentException("Cannot query banks on CCY yet");
         default:
           result = bankService.getAllBanks();
           if (result.isPresent()) banks = result.get();
