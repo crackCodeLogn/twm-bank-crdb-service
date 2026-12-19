@@ -102,11 +102,11 @@ public class BankDaoImpl implements BankDao {
   }
 
   @Override
-  public Optional<BankProto.BankList> getAllBanksByCountryCode(String countryCode) {
+  public Optional<BankProto.BankList> getAllBanksByCountryCode(BankProto.CountryCode ccd) {
     return Optional.of(
         BankProto.BankList.newBuilder()
             .addAllBanks(
-                bankRepository.getAllByCountryCode(countryCode).stream()
+                bankRepository.getAllByCountryCode(ccd.name()).stream()
                     .map(this::generateBank)
                     .toList())
             .build());
@@ -139,7 +139,7 @@ public class BankDaoImpl implements BankDao {
         .setExternalId(bank.getExternalId())
         .setBankType(BankProto.BankType.valueOf(bank.getBankType()))
         .setContactNumber(bank.getContactNumber())
-        .setCountryCode(bank.getCountryCode())
+        .setCcd(BankProto.CountryCode.valueOf(bank.getCountryCode())) // strict country codes now
         .setIsActive(bank.getIsActive())
         .setMinBalance(bank.getMinBalance())
         .setMaxBalance(bank.getMaxBalance())
@@ -154,7 +154,7 @@ public class BankDaoImpl implements BankDao {
         .externalId(BankHelperUtil.generateSha512Hash(bank.getIFSC()))
         .contactNumber(bank.getContactNumber())
         .isActive(bank.getIsActive())
-        .countryCode(bank.getCountryCode())
+        .countryCode(bank.getCcd().name()) // strict country codes now
         .createdTimestamp(instant)
         .minBalance(bank.getMinBalance())
         .maxBalance(bank.getMaxBalance())

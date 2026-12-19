@@ -32,15 +32,23 @@ public final class BankHelperUtil {
 
   private BankHelperUtil() {}
 
-  private static final BiMap<String, String> ccyCountryMap =
-      ImmutableBiMap.<String, String>builder().put("CAD", "CA").put("INR", "IN").build();
+  private static final BiMap<BankProto.CurrencyCode, BankProto.CountryCode> ccyCountryMap =
+      ImmutableBiMap.<BankProto.CurrencyCode, BankProto.CountryCode>builder()
+          .put(BankProto.CurrencyCode.CAD, BankProto.CountryCode.CA)
+          .put(BankProto.CurrencyCode.INR, BankProto.CountryCode.IN)
+          .put(BankProto.CurrencyCode.USD, BankProto.CountryCode.US)
+          .build();
 
-  public static String getCountryForCcy(String ccy) {
+  public static BankProto.CountryCode getCountryForCcy(String ccy) {
+    return getCountryForCcy(BankProto.CurrencyCode.valueOf(ccy));
+  }
+
+  public static BankProto.CountryCode getCountryForCcy(BankProto.CurrencyCode ccy) {
     return ccyCountryMap.get(ccy);
   }
 
-  public static String getCcyForCountry(String country) {
-    return ccyCountryMap.inverse().get(country);
+  public static BankProto.CurrencyCode getCcyForCountry(BankProto.CountryCode ccd) {
+    return ccyCountryMap.inverse().get(ccd);
   }
 
   public static String getDateInYyyyMmDd(Date date) {

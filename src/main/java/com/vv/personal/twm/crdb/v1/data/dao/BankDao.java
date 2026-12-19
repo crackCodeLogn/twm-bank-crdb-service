@@ -29,7 +29,7 @@ public interface BankDao {
 
   Optional<BankProto.BankList> getAllBankByMatchingIfsc(String ifsc);
 
-  Optional<BankProto.BankList> getAllBanksByCountryCode(String countryCode);
+  Optional<BankProto.BankList> getAllBanksByCountryCode(BankProto.CountryCode ccd);
 
   boolean deleteBank(String ifsc);
 

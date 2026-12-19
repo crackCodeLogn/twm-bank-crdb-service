@@ -85,7 +85,8 @@ class BankDaoImplIntegrationTest {
     assertTrue(resList.isPresent());
     assertTrue(resList.get().getBanksCount() >= 2);
 
-    resList = bankDao.getAllBanksByCountryCode("JP");
+    // support for banks whose country code is not in the proto is being dropped
+    resList = bankDao.getAllBanksByCountryCode(BankProto.CountryCode.US);
     assertTrue(resList.isPresent());
     assertEquals(1, resList.get().getBanksCount());
 
@@ -98,7 +99,7 @@ class BankDaoImplIntegrationTest {
         .addBanks(getTestBank("TESTB-011", "Test bank 011", "CA", BankProto.BankType.PRIVATE, 0, 0))
         .addBanks(getTestBank("TESTB-012", "BANK 012", "CA", BankProto.BankType.GOVT, 0, 0))
         .addBanks(
-            getTestBank("TESTB-023", "Setup", "JP", BankProto.BankType.PRIVATE, 4000, 1000000))
+            getTestBank("TESTB-023", "Setup", "US", BankProto.BankType.PRIVATE, 4000, 1000000))
         .build();
   }
 
@@ -112,7 +113,7 @@ class BankDaoImplIntegrationTest {
     return BankProto.Bank.newBuilder()
         .setIFSC(ifsc)
         .setName(name)
-        .setCountryCode(countryCode)
+        .setCcd(BankProto.CountryCode.valueOf(countryCode))
         .setBankType(type)
         .setExternalId(BankHelperUtil.generateSha512Hash(ifsc))
         .setMinBalance(minBal)

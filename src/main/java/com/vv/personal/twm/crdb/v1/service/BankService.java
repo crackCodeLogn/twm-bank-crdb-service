@@ -22,5 +22,5 @@ public interface BankService extends BackUpAndRestore {
 
   Optional<BankProto.BankList> getAllByIfsc(String ifsc);
 
-  Optional<BankProto.BankList> getAllByCountryCode(String ccy);
+  Optional<BankProto.BankList> getAllByCountryCode(BankProto.CountryCode ccd);
 }

@@ -83,7 +83,7 @@ public class BankController {
           if (result.isPresent()) banks = result.get();
           break;
         case CCD:
-          result = bankService.getAllByCountryCode(value);
+          result = bankService.getAllByCountryCode(BankProto.CountryCode.valueOf(value));
           if (result.isPresent()) banks = result.get();
           break;
         case CCY:

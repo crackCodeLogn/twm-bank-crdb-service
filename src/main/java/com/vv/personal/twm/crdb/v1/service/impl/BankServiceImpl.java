@@ -71,11 +71,11 @@ public class BankServiceImpl implements BankService {
   }
 
   @Override
-  public Optional<BankProto.BankList> getAllByCountryCode(String countryCode) {
-    Optional<BankProto.BankList> result = bankDao.getAllBanksByCountryCode(countryCode);
+  public Optional<BankProto.BankList> getAllByCountryCode(BankProto.CountryCode ccd) {
+    Optional<BankProto.BankList> result = bankDao.getAllBanksByCountryCode(ccd);
     if (result.isPresent())
-      log.info("Found {} banks matching {}", result.get().getBanksCount(), countryCode);
-    else log.info("No banks matching countryCode {}", countryCode);
+      log.info("Found {} banks matching {}", result.get().getBanksCount(), ccd);
+    else log.info("No banks matching countryCode {}", ccd);
     return result;
   }
 

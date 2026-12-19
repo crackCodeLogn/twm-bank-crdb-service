@@ -1,5 +1,6 @@
 package com.vv.personal.twm.crdb.v1.remote;
 
+import com.vv.personal.twm.artifactory.generated.bank.BankProto;
 import com.vv.personal.twm.artifactory.generated.deposit.FixedDepositProto;
 import com.vv.personal.twm.crdb.v1.service.BankService;
 import com.vv.personal.twm.crdb.v1.service.FixedDepositService;
@@ -76,7 +77,7 @@ public class BankFixedDepositController {
           fixedDeposits.addAllFixedDeposit(fixedDepositService.getAllByFdNumber(value));
           break;
         case CCY:
-          String countryCode = BankHelperUtil.getCountryForCcy(value);
+          BankProto.CountryCode countryCode = BankHelperUtil.getCountryForCcy(value);
 
           Set<String> ccyBankIfscs = new HashSet<>();
           bankService
